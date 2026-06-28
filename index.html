@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; }
+  @keyframes pulseDot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+  @keyframes fabRing { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(2.1); opacity: 0; } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</helmet>
+
+<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #fafaf9; color: #1c1917; min-height: 100vh; overflow-x: hidden;">
+
+  <!-- URGENCY BAR -->
+  <div style="background: #03200f; color: #fef3c7; text-align: center; font-size: 13.5px; font-weight: 600; letter-spacing: .02em; padding: 9px 16px; display: flex; align-items: center; justify-content: center; gap: 9px;">
+    <span style="width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; display: inline-block; animation: pulseDot 1.4s ease-in-out infinite;"></span>
+    <span>Vagas limitadas para diagnóstico de erval — consulte disponibilidade</span>
+  </div>
+
+  <!-- STICKY NAV -->
+  <nav style="{{ navStyle }}">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+      <a href="#topo" style="display: flex; align-items: center; gap: 11px; text-decoration: none; color: #ecfdf5;">
+        <span style="width: 38px; height: 38px; border-radius: 11px; background: linear-gradient(140deg, #16a34a, #052e16); display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 1px rgba(245,158,11,.4);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fcd34d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg>
+        </span>
+        <span style="display: flex; flex-direction: column; line-height: 1.05;">
+          <span style="font-weight: 800; font-size: 17px; letter-spacing: -.01em;">Consulmatte</span>
+          <span style="font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #86efac;">Consultoria Agronômica</span>
+        </span>
+      </a>
+      <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end;">
+        <a href="#solucoes" style="color: #ffffff; text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 12px; border-radius: 8px;" style-hover="color: #ffffff; background: rgba(255,255,255,.08);">Soluções</a>
+        <a href="#especialista" style="color: #ffffff; text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 12px; border-radius: 8px;" style-hover="color: #ffffff; background: rgba(255,255,255,.08);">Especialista</a>
+        <a href="#resultados" style="color: #ffffff; text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 12px; border-radius: 8px;" style-hover="color: #ffffff; background: rgba(255,255,255,.08);">Resultados</a>
+        <a href="#instagram" style="color: #ffffff; text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 12px; border-radius: 8px;" style-hover="color: #ffffff; background: rgba(255,255,255,.08);">Instagram</a>
+        <a href="#faq" style="color: #ffffff; text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 12px; border-radius: 8px;" style-hover="color: #ffffff; background: rgba(255,255,255,.08);">Dúvidas</a>
+        <a href="{{ waGeneric }}" target="_blank" style="margin-left: 6px; background: #f59e0b; color: #1c1207; text-decoration: none; font-size: 14px; font-weight: 700; padding: 10px 18px; border-radius: 9px; box-shadow: 0 6px 16px -6px rgba(245,158,11,.6);" style-hover="background: #fbbf24;">Falar no WhatsApp</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="topo" style="position: relative; background: radial-gradient(120% 130% at 80% 0%, #14532d 0%, #052e16 45%, #03200f 100%); color: #f0fdf4; overflow: hidden;">
+    <div style="position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80'); background-size: cover; background-position: center; opacity: .12; mix-blend-mode: luminosity;"></div>
+    <div style="position: absolute; top: -120px; right: -80px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(245,158,11,.22), transparent 65%);"></div>
+    <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 64px 24px 80px; display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 52px; align-items: center;">
+
+      <div style="animation: fadeUp .7s ease both;">
+        <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(245,158,11,.13); border: 1px solid rgba(245,158,11,.35); color: #fcd34d; padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; letter-spacing: .02em;">
+          <span style="width: 6px; height: 6px; border-radius: 50%; background: #f59e0b; display: inline-block;"></span>
+          São Mateus do Sul · PR — Capital da Erva-Mate
+        </div>
+        <h1 style="font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: clamp(40px, 6.2vw, 68px); line-height: 1.03; letter-spacing: -.02em; margin: 22px 0 0;">
+          Seu erval pode<br>render <span style="color: #fbbf24; font-style: italic;">muito mais</span>.
+        </h1>
+        <p style="font-size: 18px; line-height: 1.6; color: #d1fae5; max-width: 30em; margin: 22px 0 0;">
+          Consultoria técnica para aumentar suas <strong style="color: #fff;">arrobas por hectare</strong> e conquistar a certificação <strong style="color: #fcd34d;">IG-Mathe</strong>. Mais produtividade, mais valor de mercado, mais lucro no seu ouro verde.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 26px; margin-top: 30px;">
+          <div><div style="font-family: 'Newsreader', serif; font-size: 34px; font-weight: 600; color: #fff; line-height: 1;">+10</div><div style="font-size: 12.5px; color: #86efac; margin-top: 4px;">anos de campo</div></div>
+          <div style="width: 1px; background: rgba(255,255,255,.16);"></div>
+          <div><div style="font-size: 13px; font-weight: 700; color: #fbbf24; line-height: 1.15; text-transform: uppercase; letter-spacing: .04em;">Mais<br>rendimento</div><div style="font-size: 12.5px; color: #86efac; margin-top: 4px;">por ha com manejo técnico</div></div>
+          <div style="width: 1px; background: rgba(255,255,255,.16);"></div>
+          <div><div style="font-family: 'Newsreader', serif; font-size: 34px; font-weight: 600; color: #fff; line-height: 1;">200+</div><div style="font-size: 12.5px; color: #86efac; margin-top: 4px;">hectares manejados</div></div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px; margin-top: 32px;">
+          <div style="width: 46px; height: 46px; border-radius: 50%; background-image: url('assets/matheus.png'); background-size: cover; background-position: center top; box-shadow: 0 0 0 2px rgba(245,158,11,.5);"></div>
+          <div style="font-size: 13.5px; line-height: 1.4;"><strong style="color: #fff;">Eng. Agr. Matheus Silva Monteiro</strong><br><span style="color: #86efac;">Especialista em cultura da erva-mate</span><br><span style="color: #4ade80; font-size: 11.5px; opacity: .85;">CREA-MS/PR 20131-D</span></div>
+        </div>
+      </div>
+
+      <!-- LEAD FORM -->
+      <div id="contato" style="background: #fafaf9; color: #1c1917; border-radius: 20px; padding: 30px; box-shadow: 0 30px 70px -30px rgba(0,0,0,.6); border: 1px solid rgba(255,255,255,.1); animation: fadeUp .9s ease both;">
+        <sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <div style="display: inline-block; background: #ecfdf5; color: #15803d; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; letter-spacing: .02em;">DIAGNÓSTICO GRATUITO</div>
+            <h2 style="font-family: 'Newsreader', serif; font-weight: 600; font-size: 25px; margin: 14px 0 4px; line-height: 1.15;">Receba uma análise do seu erval</h2>
+            <p style="font-size: 14px; color: #57534e; margin: 0 0 20px;">Preencha e fale agora mesmo no WhatsApp com o Matheus.</p>
+            <form onSubmit="{{ submit }}" style="display: flex; flex-direction: column; gap: 13px;">
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; font-weight: 600; color: #44403c;">Nome completo
+                <input value="{{ nome }}" onChange="{{ setNome }}" placeholder="Seu nome" required="true" style="font: inherit; font-size: 15px; font-weight: 500; padding: 12px 14px; border: 1.5px solid #e7e5e4; border-radius: 10px; background: #fff; outline: none;" style-focus="border-color: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,.13);"/>
+              </label>
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; font-weight: 600; color: #44403c;">WhatsApp
+                <input value="{{ telefone }}" onChange="{{ setTel }}" placeholder="(43) 9 9999-0000" required="true" style="font: inherit; font-size: 15px; font-weight: 500; padding: 12px 14px; border: 1.5px solid #e7e5e4; border-radius: 10px; background: #fff; outline: none;" style-focus="border-color: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,.13);"/>
+              </label>
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; font-weight: 600; color: #44403c;">Tamanho do erval (hectares)
+                <input value="{{ hectares }}" onChange="{{ setHec }}" placeholder="Ex: 15 ha" style="font: inherit; font-size: 15px; font-weight: 500; padding: 12px 14px; border: 1.5px solid #e7e5e4; border-radius: 10px; background: #fff; outline: none;" style-focus="border-color: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,.13);"/>
+              </label>
+              <button type="submit" disabled="{{ isSending }}" style="{{ submitStyle }}">{{ submitLabel }}</button>
+              <p style="font-size: 11.5px; color: #a8a29e; text-align: center; margin: 2px 0 0;">Sem custo e sem compromisso — você fala direto no WhatsApp.</p>
+            </form>
+          </div>
+        </sc-if>
+        <sc-if value="{{ showSuccess }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align: center; padding: 26px 6px;">
+            <div style="width: 64px; height: 64px; border-radius: 50%; background: #dcfce7; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </div>
+            <h2 style="font-family: 'Newsreader', serif; font-weight: 600; font-size: 24px; margin: 18px 0 6px;">Solicitação recebida!</h2>
+            <p style="font-size: 14.5px; color: #57534e; line-height: 1.55; max-width: 24em; margin: 0 auto;">Obrigado, <strong>{{ nomeShown }}</strong>. O Eng. Matheus vai analisar seu erval e retornar pelo WhatsApp em até 24h úteis.</p>
+            <a href="{{ waGeneric }}" target="_blank" style="display: inline-flex; align-items: center; gap: 9px; margin-top: 22px; background: #16a34a; color: #fff; text-decoration: none; font-weight: 700; font-size: 14.5px; padding: 12px 22px; border-radius: 10px;" style-hover="background: #15803d;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zM6.597 20.13c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.207z"/></svg>
+              Adiantar pelo WhatsApp
+            </a>
+          </div>
+        </sc-if>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- SPECIALIST -->
+  <section id="especialista" style="max-width: 1200px; margin: 0 auto; padding: 84px 24px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 56px; align-items: center;">
+      <div style="position: relative;">
+        <div style="position: absolute; inset: -14px -14px auto auto; width: 72%; height: 72%; background: radial-gradient(circle at top right, rgba(245,158,11,.2), transparent 70%); border-radius: 24px; z-index: 0;"></div>
+        <div style="position: relative; z-index: 1; border-radius: 22px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(20,83,45,.55); border: 1px solid #e7e5e4; aspect-ratio: 1/1; max-width: 440px;">
+          <img src="assets/matheus.png" alt="Eng. Agr. Matheus Silva Monteiro" style="width: 100%; height: 100%; object-fit: cover; display: block;"/>
+        </div>
+        <div style="position: relative; z-index: 2; margin-top: -34px; margin-left: 22px; display: inline-block; background: #052e16; color: #fff; padding: 14px 20px; border-radius: 14px; box-shadow: 0 16px 30px -16px rgba(0,0,0,.5);">
+          <div style="font-weight: 700; font-size: 15px;">Matheus Silva Monteiro</div>
+          <div style="font-size: 12.5px; color: #86efac; margin-top: 2px;">Eng. Agrônomo · Sócio-proprietário</div>
+          <div style="font-size: 11px; color: #4ade80; margin-top: 3px; opacity: .8;">CREA-MS/PR 20131-D</div>
+        </div>
+      </div>
+      <div>
+        <div style="color: #15803d; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;">Quem cuida do seu erval</div>
+        <h2 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(30px, 4.5vw, 44px); line-height: 1.1; letter-spacing: -.02em; margin: 12px 0 18px; color: #14532d;">Conheça o especialista</h2>
+        <p style="font-size: 16px; color: #44403c; line-height: 1.7; margin: 0 0 16px;">Graduado em Agronomia pela <strong>Universidade Estadual de Londrina</strong> e atualmente cursando MBA na <strong>ESALQ-USP</strong> em Fisiologia, Nutrição e Desenvolvimento de Plantas.</p>
+        <p style="font-size: 16px; color: #44403c; line-height: 1.7; margin: 0 0 22px;">São <strong>10 anos de experiência</strong> no setor agrícola dedicados diretamente à cultura da erva-mate, somados a <strong>15 anos de estudo</strong> sobre a cultura. Como sócio-proprietário da Consulmatte, presta assistência técnica, avaliação de viabilidade econômica de projetos, busca de novas tecnologias e treinamentos para o setor.</p>
+        <div style="font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #78716c; margin-bottom: 12px;">Experiência em multinacionais</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <span style="background: #f0fdf4; border: 1px solid #dcfce7; color: #15803d; font-weight: 600; font-size: 13.5px; padding: 8px 14px; border-radius: 999px;">Futuragro Insumos</span>
+          <span style="background: #f0fdf4; border: 1px solid #dcfce7; color: #15803d; font-weight: 600; font-size: 13.5px; padding: 8px 14px; border-radius: 999px;">Yara Brasil Fertilizantes</span>
+          <span style="background: #f0fdf4; border: 1px solid #dcfce7; color: #15803d; font-weight: 600; font-size: 13.5px; padding: 8px 14px; border-radius: 999px;">Timac Agro Fertilizantes</span>
+        </div>
+        <a href="{{ waGeneric }}" target="_blank" style="display: inline-flex; align-items: center; gap: 9px; margin-top: 28px; background: #14532d; color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; padding: 13px 24px; border-radius: 11px;" style-hover="background: #166534;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zM6.597 20.13c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.207z"/></svg>
+          Falar com o Matheus
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTIONS -->
+  <section id="solucoes" style="max-width: 1200px; margin: 0 auto; padding: 84px 24px;">
+    <div style="text-align: center; max-width: 40em; margin: 0 auto 50px;">
+      <div style="color: #15803d; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;">O que resolvemos</div>
+      <h2 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(30px, 4.5vw, 44px); line-height: 1.1; letter-spacing: -.02em; margin: 12px 0 0; color: #14532d;">Da dor no campo ao lucro na arroba</h2>
+      <p style="font-size: 16.5px; color: #57534e; margin: 16px 0 0; line-height: 1.6;">Três frentes técnicas que transformam ervais comuns em ativos de alto rendimento.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px;">
+      <sc-for list="{{ solutions }}" as="sol" hint-placeholder-count="3">
+        <div style="background: #fff; border: 1px solid #f0eeec; border-radius: 18px; padding: 30px 26px; box-shadow: 0 1px 2px rgba(0,0,0,.04);" style-hover="box-shadow: 0 24px 50px -28px rgba(20,83,45,.4); transform: translateY(-3px); border-color: #dcfce7;">
+          <div style="width: 54px; height: 54px; border-radius: 14px; background: #f0fdf4; border: 1px solid #dcfce7; display: flex; align-items: center; justify-content: center; color: #15803d;">{{ sol.icon }}</div>
+          <h3 style="font-size: 20px; font-weight: 700; margin: 20px 0 8px; color: #1c1917;">{{ sol.title }}</h3>
+          <p style="font-size: 14.5px; color: #57534e; line-height: 1.6; margin: 0;">{{ sol.body }}</p>
+          <div style="display: flex; align-items: center; gap: 7px; margin-top: 18px; color: #15803d; font-weight: 700; font-size: 13.5px;">
+            <span>{{ sol.tag }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- RESULTS / SOCIAL PROOF -->
+  <section id="resultados" style="background: #052e16; color: #f0fdf4; position: relative; overflow: hidden;">
+    <div style="position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1600&q=80'); background-size: cover; background-position: center; opacity: .1;"></div>
+    <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 84px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 56px; align-items: center;">
+      <div>
+        <div style="color: #fcd34d; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;">Resultados reais</div>
+        <h2 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(30px, 4.5vw, 46px); line-height: 1.08; letter-spacing: -.02em; margin: 12px 0 28px;">Números que mudam<br>a vida do produtor</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 22px; max-width: 460px;">
+          <div style="border-left: 2px solid #f59e0b; padding-left: 16px;"><div style="font-family: 'Newsreader', serif; font-size: 28px; font-weight: 600; line-height: 1.1; color: #fbbf24;">Mais rendimento</div><div style="font-size: 13.5px; color: #d1fae5; margin-top: 6px;">por hectare, confirmado pelos produtores acompanhados</div></div>
+          <div style="border-left: 2px solid #f59e0b; padding-left: 16px;"><div style="font-family: 'Newsreader', serif; font-size: 46px; font-weight: 600; line-height: 1; color: #fbbf24;">3x</div><div style="font-size: 13.5px; color: #d1fae5; margin-top: 6px;">valorização da folha com a certificação IG-Mathe</div></div>
+          <div style="border-left: 2px solid #f59e0b; padding-left: 16px;"><div style="font-family: 'Newsreader', serif; font-size: 46px; font-weight: 600; line-height: 1; color: #fbbf24;">+10</div><div style="font-size: 13.5px; color: #d1fae5; margin-top: 6px;">anos de experiência em campo na região</div></div>
+          <div style="border-left: 2px solid #f59e0b; padding-left: 16px;"><div style="font-family: 'Newsreader', serif; font-size: 46px; font-weight: 600; line-height: 1; color: #fbbf24;">200+</div><div style="font-size: 13.5px; color: #d1fae5; margin-top: 6px;">hectares de erval acompanhados de perto</div></div>
+        </div>
+      </div>
+      <div style="background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); border-radius: 20px; padding: 40px; backdrop-filter: blur(6px); text-align: center;">
+        <div style="width: 60px; height: 60px; border-radius: 16px; background: rgba(245,158,11,.16); border: 1px solid rgba(245,158,11,.4); display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fcd34d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        </div>
+        <h3 style="font-family: 'Newsreader', serif; font-weight: 600; font-size: 27px; margin: 20px 0 8px; color: #fff; line-height: 1.15;">Quer esses números no seu erval?</h3>
+        <p style="font-size: 15px; color: #d1fae5; line-height: 1.6; margin: 0 0 24px;">Fale direto com o Eng. Matheus e descubra o potencial da sua área em uma conversa rápida pelo WhatsApp.</p>
+        <a href="{{ waGeneric }}" target="_blank" style="display: inline-flex; align-items: center; gap: 9px; background: #25D366; color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; padding: 14px 26px; border-radius: 11px;" style-hover="background: #1ebe5d;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zM6.597 20.13c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.207z"/></svg>
+          Chamar no WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section id="instagram" style="max-width: 1200px; margin: 0 auto; padding: 84px 24px;">
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 32px;">
+      <div>
+        <div style="color: #15803d; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;">No campo, todo dia</div>
+        <h2 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(28px, 4vw, 42px); letter-spacing: -.02em; margin: 10px 0 0; color: #14532d;">@consulmatte</h2>
+      </div>
+      <a href="https://instagram.com" target="_blank" style="display: inline-flex; align-items: center; gap: 9px; background: #14532d; color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 11px 20px; border-radius: 10px;" style-hover="background: #166534;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        Seguir perfil
+      </a>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px;">
+      <sc-for list="{{ posts }}" as="post" hint-placeholder-count="5">
+        <a href="{{ post.url }}" target="_blank" style="position: relative; display: block; aspect-ratio: 1/1; border-radius: 16px; overflow: hidden; text-decoration: none; background: #e7e5e4;">
+          <div style="position: absolute; inset: 0; background-image: {{ post.bg }}; background-size: cover; background-position: center; transition: transform .5s ease;" style-hover="transform: scale(1.08);"></div>
+          <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(5,46,22,.78), transparent 55%); display: flex; align-items: flex-end; padding: 14px;">
+            <span style="color: #fff; font-size: 12.5px; font-weight: 600; line-height: 1.3;">{{ post.caption }}</span>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="background: #f5f5f4; border-top: 1px solid #ececeb;">
+    <div style="max-width: 760px; margin: 0 auto; padding: 84px 24px;">
+      <div style="text-align: center; margin-bottom: 40px;">
+        <div style="color: #15803d; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;">Tire suas dúvidas</div>
+        <h2 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(30px, 4.5vw, 44px); letter-spacing: -.02em; margin: 12px 0 0; color: #14532d;">Perguntas frequentes</h2>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <sc-for list="{{ faqs }}" as="item" hint-placeholder-count="5">
+          <div style="background: #fff; border: 1px solid #ececeb; border-radius: 14px; overflow: hidden;">
+            <button onClick="{{ item.toggle }}" style="width: 100%; text-align: left; background: none; border: none; cursor: pointer; font: inherit; padding: 20px 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+              <span style="font-size: 16px; font-weight: 700; color: #1c1917;">{{ item.q }}</span>
+              <span style="{{ item.iconStyle }}">+</span>
+            </button>
+            <sc-if value="{{ item.open }}" hint-placeholder-val="{{ false }}">
+              <div style="padding: 0 22px 22px; font-size: 14.5px; line-height: 1.65; color: #57534e;">{{ item.a }}</div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA STRIP -->
+  <section style="background: #f59e0b; color: #1c1207;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 52px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;">
+      <div>
+        <h2 style="font-family: 'Newsreader', serif; font-weight: 600; font-size: clamp(26px, 3.6vw, 36px); margin: 0; line-height: 1.1;">Pronto para colher mais da mesma terra?</h2>
+        <p style="font-size: 16px; margin: 10px 0 0; color: #4a3410; font-weight: 500;">Agende seu diagnóstico gratuito antes que as vagas se esgotem.</p>
+      </div>
+      <a href="#contato" style="background: #052e16; color: #fff; text-decoration: none; font-weight: 700; font-size: 16px; padding: 16px 30px; border-radius: 12px; white-space: nowrap; box-shadow: 0 12px 28px -10px rgba(0,0,0,.5);" style-hover="background: #14532d;">Quero meu diagnóstico</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background: #03200f; color: #d1fae5;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 0;">
+      <div style="background: rgba(245,158,11,.1); border: 1px solid rgba(245,158,11,.3); border-radius: 16px; padding: 22px 26px; display: flex; gap: 16px; align-items: flex-start;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div>
+          <div style="font-weight: 700; color: #fcd34d; font-size: 15px; margin-bottom: 4px;">Estamos em novo endereço!</div>
+          <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #d1fae5;">Agora atendemos na <strong style="color: #fff;">Rua Vitório Biancolini, 1562 — Centro, São Mateus do Sul-PR</strong>, anexos à Strix Assessoria Agrícola. Venha conhecer nosso espaço e os serviços que a Consulmatte e a Strix têm a oferecer ao produtor rural!</p>
+        </div>
+      </div>
+    </div>
+    <div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px;">
+      <div>
+        <div style="display: flex; align-items: center; gap: 11px; margin-bottom: 16px;">
+          <span style="width: 38px; height: 38px; border-radius: 11px; background: linear-gradient(140deg, #16a34a, #052e16); display: flex; align-items: center; justify-content: center;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fcd34d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg>
+          </span>
+          <span style="font-weight: 800; font-size: 18px; color: #fff;">Consulmatte</span>
+        </div>
+        <p style="font-size: 14px; line-height: 1.6; color: #86efac; max-width: 24em; margin: 0;">Consultoria agronômica especializada na cultura da erva-mate. Mais produtividade, qualidade e valor para o seu ouro verde.</p>
+      </div>
+      <div>
+        <div style="font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #fcd34d; margin-bottom: 16px;">Contato</div>
+        <div style="display: flex; flex-direction: column; gap: 13px; font-size: 14.5px;">
+          <a href="{{ waGeneric }}" target="_blank" style="color: #d1fae5; text-decoration: none; display: flex; align-items: center; gap: 10px;" style-hover="color: #fff;"><svg width="17" height="17" viewBox="0 0 24 24" fill="#86efac" style="flex-shrink:0;"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zM6.597 20.13c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.207z"/></svg>(43) 9 9626-5701</a>
+          <a href="mailto:consulmatte@hotmail.com" style="color: #d1fae5; text-decoration: none; display: flex; align-items: center; gap: 10px;" style-hover="color: #fff;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#86efac" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>consulmatte@hotmail.com</a>
+          <span style="display: flex; align-items: flex-start; gap: 10px; line-height: 1.5;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#86efac" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Rua Vitório Biancolini, 1562<br>Centro — São Mateus do Sul, PR</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #fcd34d; margin-bottom: 16px;">Navegação</div>
+        <div style="display: flex; flex-direction: column; gap: 11px; font-size: 14.5px;">
+          <a href="#solucoes" style="color: #d1fae5; text-decoration: none;" style-hover="color: #fff;">Soluções</a>
+          <a href="#resultados" style="color: #d1fae5; text-decoration: none;" style-hover="color: #fff;">Resultados</a>
+          <a href="#instagram" style="color: #d1fae5; text-decoration: none;" style-hover="color: #fff;">Instagram</a>
+          <a href="#faq" style="color: #d1fae5; text-decoration: none;" style-hover="color: #fff;">Dúvidas frequentes</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #fcd34d; margin-bottom: 16px;">Redes</div>
+        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 14.5px;">
+          <a href="https://instagram.com/consulmatte" target="_blank" style="color: #d1fae5; text-decoration: none; display: flex; align-items: center; gap: 10px;" style-hover="color: #fff;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#86efac" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>@consulmatte</a>
+          <a href="https://www.facebook.com/consulmatte" target="_blank" style="color: #d1fae5; text-decoration: none; display: flex; align-items: center; gap: 10px;" style-hover="color: #fff;"><svg width="17" height="17" viewBox="0 0 24 24" fill="#86efac" style="flex-shrink:0;"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8v8.44C19.61 23.08 24 18.09 24 12.07z"/></svg>facebook.com/consulmatte</a>
+        </div>
+      </div>
+    </div>
+    <div style="border-top: 1px solid rgba(255,255,255,.08); padding: 22px 24px; text-align: center; font-size: 12.5px; color: #4d7c5a;">© 2026 Consulmatte · Eng. Agr. Matheus Silva Monteiro · CREA-MS/PR 20131-D — Todos os direitos reservados</div>
+  </footer>
+
+  <!-- WHATSAPP FAB -->
+  <a href="{{ waGeneric }}" target="_blank" style="position: fixed; right: 22px; bottom: 22px; z-index: 60; width: 60px; height: 60px;">
+    <span style="position: absolute; inset: 0; border-radius: 50%; background: #25D366; animation: fabRing 1.8s ease-out infinite;"></span>
+    <span style="position: relative; width: 60px; height: 60px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 28px -8px rgba(37,211,102,.7);">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zM6.597 20.13c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.207zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413z"/></svg>
+    </span>
+  </a>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1200, &quot;height&quot;: 2400}}">
+class Component extends DCLogic {
+  state = {
+    scrolled: false,
+    status: 'idle',
+    nome: '', telefone: '', hectares: '',
+    nomeShown: '',
+    openFaq: 0,
+  };
+
+  componentDidMount() {
+    this._onScroll = () => {
+      const s = window.scrollY > 24;
+      if (s !== this.state.scrolled) this.setState({ scrolled: s });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._onScroll);
+  }
+
+  leaf(d) {
+    return React.createElement('svg', { width: 26, height: 26, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' },
+      d.map((p, i) => React.createElement('path', { key: i, d: p })));
+  }
+
+  renderVals() {
+    const st = this.state;
+
+    const navStyle = [
+      'position: sticky', 'top: 0', 'z-index: 50',
+      'background: #052e16',
+      'transition: box-shadow .3s ease, border-color .3s ease',
+      st.scrolled
+        ? 'box-shadow: 0 6px 24px -10px rgba(0,0,0,.55); border-bottom: 1px solid rgba(134,239,172,.18)'
+        : 'box-shadow: none; border-bottom: 1px solid rgba(134,239,172,.08)'
+    ].join('; ');
+
+    const isSending = false;
+    const waNumber = '5543996265701';
+    const waGeneric = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent('Olá! Vim pelo site da Consulmatte e gostaria de um diagnóstico do meu erval.');
+    const submitLabel = 'Quero falar no WhatsApp';
+    const submitStyle = [
+      'font: inherit', 'font-size: 15.5px', 'font-weight: 700', 'margin-top: 4px',
+      'padding: 14px 18px', 'border: none', 'border-radius: 11px',
+      'color: #fff', 'background: #25D366', 'cursor: pointer',
+      'box-shadow: 0 12px 24px -10px rgba(37,211,102,.7)',
+      'display: flex', 'align-items: center', 'justify-content: center', 'gap: 9px'
+    ].join('; ');
+
+    const set = (k) => (e) => this.setState({ [k]: e.target.value });
+    const submit = (e) => {
+      e.preventDefault();
+      const { nome, telefone, hectares } = this.state;
+      let msg = 'Olá Matheus! Vim pelo site da Consulmatte.';
+      if (nome) msg += ' Meu nome é ' + nome + '.';
+      if (hectares) msg += ' Tenho um erval de aproximadamente ' + hectares + '.';
+      if (telefone) msg += ' Meu contato: ' + telefone + '.';
+      msg += ' Gostaria de um diagnóstico gratuito do meu erval.';
+      window.open('https://wa.me/' + waNumber + '?text=' + encodeURIComponent(msg), '_blank');
+      this.setState({ status: 'success', nomeShown: (nome.split(' ')[0] || 'produtor') });
+    };
+
+    const solutions = [
+      { icon: this.leaf(['M2 22s4-1 8-1 8 1 8 1', 'M12 21V8', 'M12 8c0-3 2-5 5-5 0 3-2 5-5 5z', 'M12 11c0-3-2-5-5-5 0 3 2 5 5 5z']),
+        title: 'Análise de Solo', tag: 'Correção sob medida',
+        body: 'Diagnóstico completo de fertilidade e acidez. Recomendação técnica de calagem e adubação para destravar o potencial produtivo do seu erval.' },
+      { icon: this.leaf(['M9 3v18', 'M15 3v18', 'M5 8l4-5 4 5', 'M19 16l-4 5-4-5']),
+        title: 'Manejo & Poda Técnica', tag: 'Mais arrobas por planta',
+        body: 'Condução de copa, poda de formação e desbaste no momento certo. Plantas mais sadias, produtivas e com colheitas mais uniformes.' },
+      { icon: this.leaf(['M12 2l3 6 6 .9-4.5 4.3L18 20l-6-3.2L6 20l1.5-6.8L3 8.9 9 8z']),
+        title: 'Projetos IG-Mathe', tag: 'Folha que vale mais',
+        body: 'Adequação completa para a Indicação Geográfica da erva-mate. Documentação, rastreabilidade e padrão de qualidade que valorizam sua produção.' },
+    ];
+
+    const posts = [
+      { caption: 'Muda de erva-mate: início do ciclo no erval', src: 'uploads/Screenshot 2026-06-28 at 11.22.51.png' },
+      { caption: 'Poda de formação: condução técnica da copa', src: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=600&q=80' },
+      { caption: 'Visita técnica: avaliação do erval em campo', src: 'https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=600&q=80' },
+      { caption: 'Erval em plena produção', src: 'uploads/Screenshot 2026-06-28 at 11.23.02.png' },
+      { caption: 'Colheita das folhas de erva-mate', src: 'uploads/Screenshot 2026-06-28 at 11.23.28.png' },
+    ].map((p) => ({
+      caption: p.caption,
+      url: 'https://instagram.com/consulmatte',
+      bg: "url('" + p.src + "')",
+    }));
+
+    const faqData = [
+      { q: 'Quanto custa a consultoria?', a: 'O diagnóstico inicial é gratuito e sem compromisso. O valor da consultoria depende do tamanho do erval e do escopo (análise de solo, manejo, projeto IG-Mathe). Você recebe uma proposta clara antes de qualquer decisão.' },
+      { q: 'Atende propriedades de qualquer tamanho?', a: 'Sim. Atendemos desde pequenos ervais familiares até grandes áreas comerciais. O plano de manejo é sempre dimensionado para a sua realidade e seu orçamento.' },
+      { q: 'Preciso já ter erval plantado?', a: 'Não necessariamente. Trabalhamos tanto com ervais em produção quanto com planejamento de implantação de novas áreas, escolha de mudas e desenho do projeto desde o início.' },
+      { q: 'O que é a certificação IG-Mathe?', a: 'É a Indicação Geográfica da erva-mate da região, que atesta origem e padrão de qualidade. Ervais certificados alcançam folha de maior valor de mercado. Cuidamos de toda a adequação técnica e documental.' },
+      { q: 'Em quanto tempo vejo resultado?', a: 'Ajustes de manejo e correção de solo costumam refletir já na safra seguinte. Ganhos expressivos de produtividade são observados ao longo de duas a três safras de acompanhamento.' },
+    ];
+    const faqs = faqData.map((f, i) => {
+      const open = st.openFaq === i;
+      return {
+        q: f.q, a: f.a, open,
+        toggle: () => this.setState(s => ({ openFaq: s.openFaq === i ? -1 : i })),
+        iconStyle: [
+          'font-size: 24px', 'font-weight: 400', 'line-height: 1', 'color: #15803d',
+          'transition: transform .25s ease', 'display: inline-block', 'flex-shrink: 0',
+          'transform: rotate(' + (open ? '45deg' : '0deg') + ')'
+        ].join('; '),
+      };
+    });
+
+    return {
+      navStyle,
+      showForm: st.status !== 'success',
+      showSuccess: st.status === 'success',
+      isSending, submitLabel, submitStyle, submit,
+      nome: st.nome, telefone: st.telefone, hectares: st.hectares,
+      nomeShown: st.nomeShown,
+      setNome: set('nome'), setTel: set('telefone'), setHec: set('hectares'),
+      solutions, posts, faqs, waGeneric,
+    };
+  }
+}
+</script>
+</body>
+</html>
